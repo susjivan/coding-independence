@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coding Independence — A study guide for vibe coders</title>
+  <meta name="description" content="A self-study guide for learning how to vibe code well, code properly, transfer files, and fix problems on your own." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ SIDEBAR NAV ============ -->
+  <aside class="sidebar">
+    <a href="#top" class="sidebar__brand">
+      <span class="sidebar__brand-mark">CI</span>
+      <span class="sidebar__brand-text">Coding Independence</span>
+    </a>
+
+    <nav class="sidebar__nav">
+      <a href="#start-here" class="sidebar__link">Start here</a>
+      <a href="#vibe-coding" class="sidebar__link">1. What is vibe coding?</a>
+      <a href="#fundamentals" class="sidebar__link">2. Fundamentals</a>
+      <a href="#proper-coding" class="sidebar__link">3. Coding properly</a>
+      <a href="#files-and-git" class="sidebar__link">4. Files &amp; transfer</a>
+      <a href="#debugging" class="sidebar__link">5. Fixing problems</a>
+      <a href="#learning-path" class="sidebar__link">6. How to keep learning</a>
+      <a href="#checklist" class="sidebar__link">Skills checklist</a>
+    </nav>
+
+    <div class="sidebar__progress">
+      <p class="sidebar__progress-label">Your progress</p>
+      <div class="progress-bar"><div class="progress-bar__fill" id="progress-fill"></div></div>
+      <p class="sidebar__progress-text"><span id="progress-count">0</span> of <span id="progress-total">0</span> skills checked</p>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="content">
+
+    <!-- Hero -->
+    <header id="top" class="hero">
+      <p class="hero__eyebrow">A self-study guide</p>
+      <h1 class="hero__title">Coding<br/><span class="hero__accent">Independence.</span></h1>
+      <p class="hero__tagline">
+        Learn to build real things with code — even before you've memorized syntax.
+        This guide walks you through vibe coding, proper coding habits, working with files,
+        and fixing problems on your own.
+      </p>
+      <a href="#start-here" class="hero__cta">Begin →</a>
+    </header>
+
+    <!-- Start here -->
+    <section id="start-here" class="section">
+      <span class="section__num">00</span>
+      <h2 class="section__title">Start here</h2>
+      <p class="lede">
+        <strong>Coding independence</strong> means you can take an idea in your head and turn it
+        into working software — without needing someone else to do it for you. AI tools make this
+        more possible than ever, but they don't replace understanding. This guide is built around
+        that idea.
+      </p>
+
+      <div class="callout callout--info">
+        <h3>What you'll learn</h3>
+        <ul class="checklist">
+          <li>What "vibe coding" really is, and how to do it without losing control</li>
+          <li>The basic mental model of how computers, files, and code fit together</li>
+          <li>The habits that separate sloppy code from code you can keep building on</li>
+          <li>How to move files around — locally, between folders, and to GitHub</li>
+          <li>How to read errors, find bugs, and fix them yourself</li>
+          <li>A roadmap for where to go after finishing this guide</li>
+        </ul>
+      </div>
+
+      <div class="callout callout--tip">
+        <h3>How to use this guide</h3>
+        <p>
+          Read it in order the first time. Try every "Practice" box — that's where the real learning
+          happens. Check off skills in the sidebar as you build confidence in them. Come back to
+          sections whenever you get stuck on a real project.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 1. VIBE CODING ============ -->
+    <section id="vibe-coding" class="section">
+      <span class="section__num">01</span>
+      <h2 class="section__title">What is vibe coding?</h2>
+
+      <p class="lede">
+        "Vibe coding" is building software by describing what you want in plain language to an AI,
+        then iterating on the result. You stay focused on <em>intent</em> (what should happen) while
+        the AI handles a lot of the <em>syntax</em> (the exact symbols and rules).
+      </p>
+
+      <h3>The trade-off</h3>
+      <p>
+        Vibe coding is powerful because it lets beginners build real things fast. The trap is that
+        if you only ever vibe and never understand, you build a house of cards. The moment something
+        breaks, you have no idea where to start. <strong>Code independence requires both vibes
+        <em>and</em> understanding.</strong>
+      </p>
+
+      <div class="two-col">
+        <div class="card card--good">
+          <h4>Good vibe coding</h4>
+          <ul>
+            <li>Describes the goal clearly</li>
+            <li>Reads what the AI generated</li>
+            <li>Runs the code and tests it</li>
+            <li>Asks "why" when something is unfamiliar</li>
+            <li>Saves working versions before changing things</li>
+          </ul>
+        </div>
+        <div class="card card--bad">
+          <h4>Brittle vibe coding</h4>
+          <ul>
+            <li>Vague prompts like "make it better"</li>
+            <li>Never reads the generated code</li>
+            <li>Doesn't run/test, just trusts</li>
+            <li>Accepts changes without understanding them</li>
+            <li>No version control, can't undo</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>How to write a good prompt</h3>
+      <p>The clearer the request, the better the result. A strong prompt usually has:</p>
+      <ol class="numbered-list">
+        <li><strong>Goal</strong> — what should the code <em>do</em> when it's working?</li>
+        <li><strong>Context</strong> — what file/folder/language are you in? What already exists?</li>
+        <li><strong>Constraints</strong> — anything to avoid? A style preference? A specific library?</li>
+        <li><strong>Success check</strong> — how will you know it worked? (e.g., "when I click the button, the text turns green")</li>
+      </ol>
+
+      <details class="deep-dive">
+        <summary>Example: weak prompt vs strong prompt</summary>
+        <div class="deep-dive__body">
+          <p><strong>Weak:</strong> "Make a website."</p>
+          <p><strong>Strong:</strong> "I want a single-page personal website. Use plain HTML and CSS — no frameworks. It should have a hero section with my name, an 'About' section, and a 'Projects' section with 3 cards in a grid. Use a green color palette. When I open <code>index.html</code> in my browser, I should see all three sections, and the project cards should be side-by-side on desktop and stacked on mobile."</p>
+          <p>The strong prompt gives the AI everything it needs to give you what you actually want — and gives <em>you</em> a clear way to verify the result.</p>
+        </div>
+      </details>
+
+      <div class="practice">
+        <h4>Practice</h4>
+        <p>Take one idea you have for a website. Write a prompt for it in your notes app using all four parts (goal, context, constraints, success check). Don't run it yet — just practice writing prompts that you'd be proud of.</p>
+      </div>
+    </section>
+
+    <!-- ============ 2. FUNDAMENTALS ============ -->
+    <section id="fundamentals" class="section">
+      <span class="section__num">02</span>
+      <h2 class="section__title">Computer &amp; code fundamentals</h2>
+
+      <p class="lede">
+        Before any framework or fancy tool, you need a mental model of how the pieces fit. This is
+        the part most beginners skip — and the part that causes the most "why isn't this working??"
+        confusion later.
+      </p>
+
+      <h3>Everything is a file</h3>
+      <p>
+        Your code, your photos, your settings — they're all stored as files inside folders
+        (also called directories). When you "open" a website in your browser, you're really
+        telling the browser to read an HTML file and follow its instructions.
+      </p>
+
+      <h3>File paths</h3>
+      <p>A path is the address of a file on your computer.</p>
+      <pre><code>/Users/susji/projects/coding-independence/index.html</code></pre>
+      <p>
+        Read from left to right: the file <code>index.html</code> lives in the folder
+        <code>coding-independence</code>, which lives in <code>projects</code>, inside your
+        user folder <code>susji</code>, inside the system folder <code>Users</code>.
+      </p>
+
+      <div class="callout callout--info">
+        <h3>Absolute vs relative paths</h3>
+        <p><strong>Absolute path:</strong> Starts from the root of your computer. Always works, but is long. Example: <code>/Users/susji/projects/coding-independence/styles.css</code></p>
+        <p><strong>Relative path:</strong> Starts from wherever the current file is. Shorter and more portable. Example: <code>styles.css</code> (same folder), or <code>../images/photo.png</code> (go up one folder, then into images).</p>
+        <p>HTML files use relative paths when linking to CSS, JS, and images — that's why your site keeps working when you move the whole folder somewhere else.</p>
+      </div>
+
+      <h3>The three web languages</h3>
+      <div class="two-col two-col--three">
+        <div class="card">
+          <h4>HTML</h4>
+          <p>The <strong>structure</strong>. Headings, paragraphs, buttons, sections. Think of it as the skeleton of the page.</p>
+        </div>
+        <div class="card">
+          <h4>CSS</h4>
+          <p>The <strong>style</strong>. Colors, fonts, spacing, layout, animation. Same skeleton can have very different looks.</p>
+        </div>
+        <div class="card">
+          <h4>JavaScript</h4>
+          <p>The <strong>behavior</strong>. Clicking, typing, fetching data, changing the page after it loads.</p>
+        </div>
+      </div>
+
+      <h3>Your tools</h3>
+      <ul class="numbered-list">
+        <li><strong>Code editor</strong> (you have Cursor): where you read and write code. Cursor is VS Code with AI built in.</li>
+        <li><strong>Browser</strong> (Chrome, Safari, Firefox): runs websites and has built-in tools for inspecting and debugging.</li>
+        <li><strong>Terminal</strong> (on Mac it's called Terminal or iTerm): a text-based way to talk to your computer. Lets you create folders, move files, run programs, and use git.</li>
+        <li><strong>Git + GitHub</strong>: git is the time machine for your code. GitHub is where you back it up online.</li>
+      </ul>
+
+      <details class="deep-dive">
+        <summary>Terminal commands every beginner should know</summary>
+        <div class="deep-dive__body">
+          <pre><code>pwd                 # "print working directory" — where am I?
+ls                  # list files in the current folder
+cd folder-name      # change directory into a folder
+cd ..               # go up one folder
+mkdir my-project    # make a new folder
+touch index.html    # create an empty file
+open .              # open the current folder in Finder
+cursor .            # open the current folder in Cursor</code></pre>
+          <p>Practice these in your real terminal. They're how you'll navigate every project you ever work on.</p>
+        </div>
+      </details>
+
+      <div class="practice">
+        <h4>Practice</h4>
+        <p>Open your terminal. Run <code>pwd</code> to see where you are. Run <code>ls</code> to list files. Run <code>cd projects</code> then <code>ls</code> again. You should see <code>coding-independence</code> in the list. Run <code>cd coding-independence</code> and then <code>ls</code> — you should see this site's files.</p>
+      </div>
+    </section>
+
+    <!-- ============ 3. PROPER CODING ============ -->
+    <section id="proper-coding" class="section">
+      <span class="section__num">03</span>
+      <h2 class="section__title">How to actually code properly</h2>
+
+      <p class="lede">
+        Writing code that <em>runs</em> is easy. Writing code that you can still understand and
+        change a month from now is the real skill. These habits will save you hundreds of hours.
+      </p>
+
+      <h3>1. Read every line the AI gives you</h3>
+      <p>
+        Before pasting AI code into your project, read it. You don't need to understand every detail
+        on day one — but you should be able to roughly say what each section does. If something looks
+        like magic, ask the AI to explain it.
+      </p>
+
+      <h3>2. Name things clearly</h3>
+      <p>
+        Good names are the cheapest documentation that exists. Compare:
+      </p>
+      <pre><code>let x = 25;                  // bad — what is x?
+let studentAge = 25;         // good — instantly clear</code></pre>
+
+      <h3>3. Keep it simple, then build up</h3>
+      <p>
+        Start with the smallest version that works. Add complexity only when you actually need it.
+        Beginners often try to build the final dream version on day one and get stuck — pros ship a
+        boring version first, then improve it.
+      </p>
+
+      <h3>4. Run your code often</h3>
+      <p>
+        Don't write 100 lines and then test. Write 5 lines, save, refresh the browser, see if it works.
+        Catch problems while you still remember what changed.
+      </p>
+
+      <h3>5. Use comments sparingly — for <em>why</em>, not <em>what</em></h3>
+      <pre><code>// bad — the code already says this
+// add 1 to counter
+counter = counter + 1;
+
+// good — explains a non-obvious reason
+// HOSA scoring rounds half-points up per the 2025 rulebook
+score = Math.ceil(rawScore);</code></pre>
+
+      <h3>6. Save versions with git</h3>
+      <p>
+        Every time something works, commit it. That way if your next change breaks everything, you
+        can roll back to a working version with one command. We cover git in detail in the next section.
+      </p>
+
+      <div class="callout callout--tip">
+        <h3>The "rubber duck" trick</h3>
+        <p>
+          When you're stuck, explain your code out loud — to a friend, to a rubber duck on your desk,
+          or to yourself in the mirror. Half the time, the act of explaining reveals the bug. It
+          works because bugs hide in the gap between what you <em>think</em> the code does and what
+          it <em>actually</em> does.
+        </p>
+      </div>
+
+      <div class="practice">
+        <h4>Practice</h4>
+        <p>Open <code>index.html</code> in this project (the file you're reading right now!). Scroll through the file in Cursor and try to say out loud what each <code>&lt;section&gt;</code> does. If you can do that, you're already reading code, not just running it.</p>
+      </div>
+    </section>
+
+    <!-- ============ 4. FILES & GIT ============ -->
+    <section id="files-and-git" class="section">
+      <span class="section__num">04</span>
+      <h2 class="section__title">Files, transfer, and version control</h2>
+
+      <p class="lede">
+        Code lives in files. Files live in folders. Folders move between computers and onto the
+        internet. Getting confident with files is half the battle.
+      </p>
+
+      <h3>Moving files around your computer</h3>
+      <p>You can move and copy files three ways:</p>
+      <ul class="numbered-list">
+        <li><strong>Finder</strong> — drag and drop files between folders. Easy, visual.</li>
+        <li><strong>Cursor / VS Code</strong> — drag in the file tree sidebar, or right-click → Move.</li>
+        <li><strong>Terminal</strong> — fast and scriptable. Worth learning.</li>
+      </ul>
+
+      <pre><code>cp source.txt destination.txt     # copy a file
+cp -r my-folder backup-folder     # copy a whole folder (-r = recursive)
+mv old-name.txt new-name.txt      # move or rename a file
+rm unwanted.txt                   # delete a file — careful, no undo!
+rm -rf unwanted-folder            # delete a whole folder — extra careful!</code></pre>
+
+      <div class="callout callout--warn">
+        <h3>⚠ The <code>rm</code> command has no trash bin</h3>
+        <p>When you delete with <code>rm</code> in the terminal, it's <strong>gone</strong> — not in the Trash. Double-check the path before pressing Enter. For files you might want to recover, drag to Trash in Finder instead.</p>
+      </div>
+
+      <h3>Git: the time machine for your code</h3>
+      <p>
+        <strong>Git</strong> is a tool that tracks every change you make to your code. Each "commit"
+        is a snapshot you can return to. <strong>GitHub</strong> is a website that stores your git
+        repositories (or "repos") in the cloud so you don't lose them and can share them.
+      </p>
+
+      <h3>The everyday git workflow</h3>
+      <pre><code>git status                        # what's changed since the last save?
+git add .                         # stage all changes for the next commit
+git commit -m "add hero section"  # save a snapshot with a message
+git push                          # upload commits to GitHub</code></pre>
+
+      <p>To get a project onto GitHub for the first time:</p>
+      <pre><code>cd your-project-folder            # go into the project
+git init                          # turn the folder into a git repo
+git add .                         # stage everything
+git commit -m "first commit"      # make the first snapshot
+
+# create an empty repo on github.com first, then:
+git remote add origin https://github.com/YOUR-USERNAME/your-repo.git
+git branch -M main
+git push -u origin main</code></pre>
+
+      <details class="deep-dive">
+        <summary>Why commit messages matter</summary>
+        <div class="deep-dive__body">
+          <p>Future-you will be scrolling through 200 commits trying to find where a bug started. A message like <code>"stuff"</code> tells you nothing. A message like <code>"fix mobile nav not closing after click"</code> saves your life.</p>
+          <p>Good commit messages are short, in present tense, and describe the <em>change</em>. Examples: <code>"add about page"</code>, <code>"fix typo in hero title"</code>, <code>"switch to flexbox layout"</code>.</p>
+        </div>
+      </details>
+
+      <h3>Putting your site on the internet (free)</h3>
+      <p>The easiest path for a beginner is <strong>GitHub Pages</strong>:</p>
+      <ol class="numbered-list">
+        <li>Push your project to a GitHub repo (steps above).</li>
+        <li>Go to the repo on github.com → Settings → Pages.</li>
+        <li>Under "Source", choose your <code>main</code> branch and the <code>/ (root)</code> folder.</li>
+        <li>Wait ~1 minute. GitHub gives you a URL like <code>https://YOUR-USERNAME.github.io/your-repo/</code>.</li>
+        <li>That's it. Your site is live on the internet.</li>
+      </ol>
+
+      <div class="practice">
+        <h4>Practice</h4>
+        <p>In your terminal, navigate into this project folder (<code>cd /Users/susji/projects/coding-independence</code>). Run <code>git init</code>, then <code>git status</code>. You'll see all the files listed as "untracked". Don't commit yet — just notice that git is now watching this folder.</p>
+      </div>
+    </section>
+
+    <!-- ============ 5. DEBUGGING ============ -->
+    <section id="debugging" class="section">
+      <span class="section__num">05</span>
+      <h2 class="section__title">Fixing problems (debugging)</h2>
+
+      <p class="lede">
+        Every coder spends more time fixing things than writing new things. This is normal. Debugging
+        is a skill, and once you have it, you stop fearing bugs and start solving them like puzzles.
+      </p>
+
+      <h3>The golden rule: read the error</h3>
+      <p>
+        Beginners often see a red error message and panic. Don't. The error is usually trying to tell
+        you exactly what's wrong. Read it slowly, top to bottom. Look for the <strong>file name</strong>
+        and <strong>line number</strong> — that's almost always where the bug is.
+      </p>
+
+      <pre><code>Uncaught TypeError: Cannot read property 'value' of null
+    at script.js:14</code></pre>
+      <p>
+        Translation: on line 14 of <code>script.js</code>, you tried to read <code>.value</code> from
+        something that doesn't exist. Probably a typo in an ID, or you tried to use an element before
+        the page finished loading.
+      </p>
+
+      <h3>The debugging playbook</h3>
+      <ol class="numbered-list">
+        <li><strong>Reproduce the bug.</strong> Can you make it happen on purpose? If not, you can't fix it.</li>
+        <li><strong>Read the error.</strong> File, line, message. Don't skim.</li>
+        <li><strong>Check the obvious.</strong> Did you save the file? Did you refresh the browser? Typos? Capitalization? Quotes matched?</li>
+        <li><strong>Print things.</strong> Add <code>console.log("got here", variable)</code> to see what your code actually sees.</li>
+        <li><strong>Isolate.</strong> Comment out half the code. Does the bug still happen? Now you've cut the problem in half. Repeat.</li>
+        <li><strong>Look it up.</strong> Copy the error message into Google or your AI tool. Someone has hit this exact bug before.</li>
+        <li><strong>Ask for help.</strong> Show the code, show the error, say what you expected. The clearer your question, the faster the answer.</li>
+      </ol>
+
+      <h3>Browser dev tools (your secret weapon)</h3>
+      <p>
+        Right-click any webpage → "Inspect" (or press <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd>
+        on Mac). This opens a panel where you can:
+      </p>
+      <ul class="numbered-list">
+        <li><strong>Elements tab:</strong> see and edit live HTML/CSS. Great for trying style changes.</li>
+        <li><strong>Console tab:</strong> see JavaScript errors and run JS commands.</li>
+        <li><strong>Network tab:</strong> see what files loaded — useful when an image or CSS doesn't appear.</li>
+      </ul>
+
+      <details class="deep-dive">
+        <summary>How to ask AI for debugging help well</summary>
+        <div class="deep-dive__body">
+          <p>A weak request gets weak help. Include all four:</p>
+          <ol>
+            <li><strong>What you're trying to do.</strong> ("I want the button to change the heading color when clicked.")</li>
+            <li><strong>What's happening instead.</strong> ("Nothing happens when I click it.")</li>
+            <li><strong>The relevant code.</strong> Paste the actual code, not a paraphrase.</li>
+            <li><strong>Any error messages.</strong> Copy them exactly.</li>
+          </ol>
+          <p>With that, even a complete stranger could help you — let alone an AI.</p>
+        </div>
+      </details>
+
+      <h3>Common beginner bugs (and how to spot them)</h3>
+      <div class="two-col">
+        <div class="card">
+          <h4>"My CSS isn't working"</h4>
+          <ul>
+            <li>Did you link the stylesheet in your HTML?</li>
+            <li>Is the file path correct? Case-sensitive!</li>
+            <li>Did you save the file?</li>
+            <li>Try a hard refresh: <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>"My JavaScript isn't running"</h4>
+          <ul>
+            <li>Open the console — any red errors?</li>
+            <li>Is the <code>&lt;script&gt;</code> tag at the bottom of <code>&lt;body&gt;</code>?</li>
+            <li>Did you misspell an element ID?</li>
+            <li>Are your quotes / brackets balanced?</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="practice">
+        <h4>Practice</h4>
+        <p>Open this page in your browser. Right-click → Inspect. Click the Console tab. Type <code>document.title</code> and press Enter. You just ran JavaScript on this site. Now try <code>document.body.style.background = "lightyellow"</code> — and watch the page change.</p>
+      </div>
+    </section>
+
+    <!-- ============ 6. LEARNING PATH ============ -->
+    <section id="learning-path" class="section">
+      <span class="section__num">06</span>
+      <h2 class="section__title">How to keep learning</h2>
+
+      <p class="lede">
+        This guide gives you the foundation. The real growth happens when you keep building and
+        keep getting curious. Here's a roadmap and the resources I'd trust.
+      </p>
+
+      <h3>The roadmap</h3>
+      <ol class="numbered-list">
+        <li><strong>HTML + CSS</strong> — build 3–5 small static sites. Personal page, fan page, recipe page, anything.</li>
+        <li><strong>JavaScript basics</strong> — variables, functions, if/else, arrays, loops. Build a to-do list and a basic calculator.</li>
+        <li><strong>DOM manipulation</strong> — making the page respond to clicks, keystrokes, form input.</li>
+        <li><strong>Git + GitHub fluency</strong> — commit daily, push your projects, get used to the workflow.</li>
+        <li><strong>A framework (later)</strong> — React or Next.js once plain JS feels comfortable. Don't rush this.</li>
+        <li><strong>Backend &amp; databases (much later)</strong> — when you want your sites to save data, accept logins, etc.</li>
+      </ol>
+
+      <h3>Resources worth your time</h3>
+      <div class="two-col two-col--three">
+        <div class="card">
+          <h4>MDN Web Docs</h4>
+          <p>The reference manual for HTML, CSS, and JS. When you wonder "what does this tag/property do?" — MDN has the answer.</p>
+          <p class="card__meta">developer.mozilla.org</p>
+        </div>
+        <div class="card">
+          <h4>freeCodeCamp</h4>
+          <p>Free, interactive lessons that walk you through web development from zero. Has certifications.</p>
+          <p class="card__meta">freecodecamp.org</p>
+        </div>
+        <div class="card">
+          <h4>The Odin Project</h4>
+          <p>A free, project-based full-stack curriculum. More serious and more rewarding than tutorial hell.</p>
+          <p class="card__meta">theodinproject.com</p>
+        </div>
+        <div class="card">
+          <h4>CSS-Tricks</h4>
+          <p>Beautifully explained articles on every CSS concept and modern layout pattern.</p>
+          <p class="card__meta">css-tricks.com</p>
+        </div>
+        <div class="card">
+          <h4>YouTube: Kevin Powell</h4>
+          <p>Calm, clear CSS tutorials. Fantastic for visual learners.</p>
+          <p class="card__meta">youtube.com/kevinpowell</p>
+        </div>
+        <div class="card">
+          <h4>YouTube: Web Dev Simplified</h4>
+          <p>Clear walkthroughs of JS concepts and small projects. Great for "okay but show me an example."</p>
+          <p class="card__meta">youtube.com/@WebDevSimplified</p>
+        </div>
+      </div>
+
+      <h3>Project ideas (in order of difficulty)</h3>
+      <ol class="numbered-list">
+        <li>Personal homepage (HTML/CSS only)</li>
+        <li>HOSA / club info page with multiple linked pages</li>
+        <li>Plant or specimen catalog (relates to your permaculture / bio interest)</li>
+        <li>Flashcards app for studying (JS — store cards in an array, flip on click)</li>
+        <li>UIL practice timer / quiz app</li>
+        <li>A blog where you write what you're learning (also studies show writing locks in knowledge)</li>
+      </ol>
+
+      <div class="callout callout--tip">
+        <h3>The most important habit</h3>
+        <p>
+          <strong>Build small things constantly.</strong> Watching tutorials feels like progress but
+          isn't. Twenty tiny finished projects will teach you more than one giant unfinished one.
+          When in doubt, ship the boring version and improve it tomorrow.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ CHECKLIST ============ -->
+    <section id="checklist" class="section">
+      <span class="section__num">✓</span>
+      <h2 class="section__title">Skills checklist</h2>
+      <p class="lede">Check off each skill as you become confident in it. Your progress is saved in your browser, so it'll still be here next time you open this page.</p>
+
+      <div class="checklist-grid" id="skill-checklist">
+        <!-- populated by JS -->
+      </div>
+
+      <button class="reset-btn" id="reset-progress">Reset progress</button>
+    </section>
+
+    <footer class="footer">
+      <p>Coding Independence · A self-study site, built with HTML, CSS, and JavaScript.</p>
+      <p class="footer__meta">Last reviewed: <span id="year"></span></p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
